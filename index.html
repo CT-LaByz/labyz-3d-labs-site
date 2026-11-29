@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaByz 3D Labs · Premium 3D modeling lab for Claude Code</title>
+<meta name="description" content="A premium 3D modeling lab for Claude Code: Blender scripts, real-world scale, PBR textures computed in UV space, measured quality gates, verified FBX and GLB releases.">
+<meta property="og:title" content="LaByz 3D Labs">
+<meta property="og:description" content="Premium 3D modeling lab for Claude Code. Modeled, not generated.">
+<meta property="og:image" content="media/banner.jpg">
+<meta name="theme-color" content="#030305">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030305'/%3E%3Cpath d='M9 7v18h14' stroke='%239C8CFF' stroke-width='3' fill='none'/%3E%3Cpath d='M15 13h8' stroke='%239AF0DC' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/BarlowCondensed-SemiBold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:600;src:url(fonts/Barlow-SemiBold.ttf) format("truetype");font-display:swap}
+:root{
+  --black:#030305;--graphite:#12131A;--steel:#2A2D3A;--mist:#8A90A6;--white:#E6ECFF;
+  --violet:#9C8CFF;--mint:#9AF0DC;--signal:#FF6A3D;
+  --chrome:linear-gradient(104deg,#8A90A6 0%,#E6ECFF 22%,#BEC4D6 45%,#9C8CFF 62%,#9AF0DC 82%,#E6ECFF 100%);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:"Barlow",system-ui,sans-serif;font-weight:600;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.cond{font-family:"Barlow Condensed",sans-serif}
+.mist{color:var(--mist)}
+.chrome{background:var(--chrome);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:liquid 9s ease-in-out infinite}
+@keyframes liquid{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);background:linear-gradient(#030305ee,#03030500)}
+.brand{font-family:"Barlow Condensed";font-weight:700;letter-spacing:.06em;font-size:20px;text-decoration:none}
+.brand span{color:var(--mist);font-weight:600}
+nav ul{display:flex;gap:28px;list-style:none;font-family:"Barlow Condensed";letter-spacing:.08em;font-size:15px;text-transform:uppercase}
+nav a{text-decoration:none;color:var(--mist);transition:color .2s}
+nav a:hover{color:var(--white)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;padding:150px var(--pad) 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% 0 -10%;height:45%;background:radial-gradient(60% 80% at 25% 100%,#9C8CFF22,transparent 70%),radial-gradient(50% 70% at 85% 100%,#9AF0DC1c,transparent 70%);pointer-events:none}
+.eyebrow{font-family:"Barlow Condensed";letter-spacing:.16em;font-size:15px;color:var(--mist);text-transform:uppercase}
+h1{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(72px,12vw,176px);line-height:.86;letter-spacing:.02em;margin:18px 0 28px}
+h1 small{display:block;font-size:.66em}
+.lead{font-size:clamp(18px,1.6vw,22px);max-width:560px;color:var(--white)}
+.lead em{font-style:normal;color:var(--mist)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{font-family:"Barlow Condensed";font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:16px;padding:15px 26px;border-radius:10px;text-decoration:none;border:1px solid var(--steel);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn.primary{background:var(--white);color:var(--black);border-color:var(--white);box-shadow:0 0 0 1px #E6ECFF33,0 10px 40px -10px #9C8CFF88}
+.btn:hover{transform:translateY(-2px);border-color:var(--mint)}
+.tag{margin-top:44px;font-family:"Barlow Condensed";letter-spacing:.12em;font-size:15px;color:var(--mist)}
+.tag b{color:var(--white);font-weight:600}
+.tag i{display:inline-block;width:56px;height:3px;margin-right:8px;vertical-align:middle;background:var(--violet)}
+.tag i+i{background:var(--mint)}
+.stage{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--steel);background:var(--black)}
+.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.stage::after{content:"";position:absolute;left:-30%;top:0;width:24%;height:100%;background:linear-gradient(90deg,transparent,#E6ECFF2e,transparent);transform:skewX(-14deg);animation:slit 4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes slit{0%{left:-35%}55%,100%{left:120%}}
+.marks{position:absolute;inset:14px;pointer-events:none}
+.marks::before,.marks::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--steel)}
+.marks::before{left:0;top:0;border-right:0;border-bottom:0}
+.marks::after{right:0;bottom:0;border-left:0;border-top:0}
+.chip{position:absolute;left:18px;bottom:16px;font-family:"Barlow Condensed";letter-spacing:.1em;font-size:13px;color:var(--mist);background:#030305cc;border:1px solid var(--steel);padding:6px 10px;border-radius:7px}
+.chip b{color:var(--white);font-weight:600}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:110px}.stage{max-width:520px}}
+
+/* slit divider */
+.slitline{height:2px;background:linear-gradient(90deg,transparent,var(--white),transparent);opacity:.55;margin:0 var(--pad)}
+
+section{padding:110px var(--pad)}
+h2{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(40px,5.5vw,72px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin-bottom:18px}
+.sub{max-width:720px;color:var(--mist);font-size:19px;margin-bottom:56px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:var(--graphite);border:1px solid var(--steel);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.card:hover{border-color:#9C8CFF88;transform:translateY(-3px)}
+.card .k{font-family:"Barlow Condensed";letter-spacing:.14em;font-size:13px;color:var(--violet);text-transform:uppercase}
+.card h3{font-family:"Barlow Condensed";font-weight:700;font-size:28px;letter-spacing:.02em;margin:8px 0 10px}
+.card p{color:var(--mist);font-size:16px}
+.card:nth-child(even) .k{color:var(--mint)}
+
+/* protocol */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--steel);border-radius:14px;padding:22px;background:linear-gradient(180deg,#12131A,#030305)}
+.step .n{font-family:"Barlow Condensed";font-size:15px;letter-spacing:.12em;color:var(--violet)}
+.step:nth-child(n+5) .n{color:var(--mint)}
+.step h4{font-family:"Barlow Condensed";font-weight:700;font-size:26px;letter-spacing:.04em;text-transform:uppercase;margin:4px 0 8px}
+.step p{color:var(--mist);font-size:15px}
+.step .g{margin-top:12px;font-family:"Barlow Condensed";letter-spacing:.08em;font-size:13px;color:var(--white);opacity:.85}
+.step .g::before{content:"GATE  ";color:var(--mist)}
+
+/* case files */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.cases{grid-template-columns:1fr}}
+.case{border:1px solid var(--steel);border-radius:18px;overflow:hidden;background:var(--graphite)}
+.case .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--black)}
+.case .media img{width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.2s}
+.case .media img.alt{position:absolute;inset:0;opacity:0}
+.case:hover .media img.alt{opacity:1}
+.case:hover .media img{transform:scale(1.03)}
+.case .body{padding:26px}
+.case .id{font-family:"Barlow Condensed";letter-spacing:.14em;font-size:14px;color:var(--mist)}
+.case h3{font-family:"Barlow Condensed";font-weight:700;font-size:34px;margin:4px 0 14px;letter-spacing:.02em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.num{border:1px solid var(--steel);border-radius:10px;padding:10px 12px}
+.num b{display:block;font-family:"Barlow Condensed";font-weight:700;font-size:24px;letter-spacing:.02em}
+.num span{font-family:"Barlow Condensed";font-size:12px;letter-spacing:.12em;color:var(--mist);text-transform:uppercase}
+.case p{color:var(--mist);font-size:15px}
+.hint{font-family:"Barlow Condensed";font-size:13px;letter-spacing:.12em;color:var(--mist);margin-top:14px;text-align:right}
+
+/* instruments */
+.inst{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--steel);border-radius:16px;overflow:hidden}
+@media(max-width:760px){.inst{grid-template-columns:1fr}}
+.inst div{padding:20px 24px;border-bottom:1px solid var(--steel);display:flex;gap:18px;align-items:baseline}
+.inst div:nth-child(odd){border-right:1px solid var(--steel)}
+.inst code{font-family:"Barlow Condensed";font-size:19px;letter-spacing:.04em;color:var(--white);min-width:170px}
+.inst span{color:var(--mist);font-size:15px}
+
+/* art direction */
+.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:10px}
+@media(max-width:900px){.palette{grid-template-columns:repeat(4,1fr)}}
+.sw{border-radius:12px;border:1px solid var(--steel);aspect-ratio:1/1.1;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-family:"Barlow Condensed";font-size:13px;letter-spacing:.1em}
+.sw b{font-weight:600}
+.sw span{opacity:.7}
+.sig{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+@media(max-width:900px){.sig{grid-template-columns:repeat(2,1fr)}}
+.sig div{border-top:2px solid var(--steel);padding-top:14px}
+.sig b{font-family:"Barlow Condensed";font-size:22px;letter-spacing:.04em;text-transform:uppercase}
+.sig p{color:var(--mist);font-size:15px}
+
+/* requirements / final */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.req{grid-template-columns:1fr}}
+pre{background:var(--graphite);border:1px solid var(--steel);border-radius:14px;padding:22px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:14px;color:var(--white);line-height:1.7}
+pre .c{color:var(--mist)}
+pre .ok{color:var(--mint)}
+.list{list-style:none}
+.list li{padding:14px 0;border-bottom:1px solid var(--steel);display:flex;justify-content:space-between;gap:12px}
+.list li span{color:var(--mist)}
+.final{text-align:center;padding:140px var(--pad)}
+.final h2{font-size:clamp(48px,8vw,110px)}
+.final .cta{justify-content:center}
+footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:"Barlow Condensed";letter-spacing:.12em;font-size:14px;color:var(--mist)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#top">LABYZ <span>3D LABS</span></a>
+  <ul>
+    <li><a href="#why">Why</a></li>
+    <li><a href="#protocol">Protocol</a></li>
+    <li><a href="#cases">Case files</a></li>
+    <li><a href="#instruments">Instruments</a></li>
+    <li><a href="#chrome">Art direction</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">Premium 3D modeling lab · for Claude Code</div>
+    <h1 class="chrome">LABYZ<small>3D LABS</small></h1>
+    <p class="lead">Describe an object. The lab builds it in Blender from Python scripts, at real-world scale, with 4K textures computed in UV space, every step measured, every release verified. <em>Modeled, not generated.</em></p>
+    <div class="cta">
+      <a class="btn primary" href="#cases">See the case files</a>
+      <a class="btn" href="#protocol">How it works</a>
+    </div>
+    <div class="tag"><i></i><i></i>LBZ-LABS · <b>EXP-DRUM</b> · <b>69 020</b> TRI · <b>0.88</b> M</div>
+  </div>
+  <div class="stage">
+    <img src="media/chrome_drum.jpg" alt="Steel fuel drum in the Chrome chamber">
+    <div class="marks"></div>
+    <div class="chip">SPECIMEN · <b>216 L STEEL DRUM</b> · ART ASSAY <b style="color:var(--mint)">PASSED</b></div>
+  </div>
+</header>
+
+<div class="slitline"></div>
+
+<section id="why">
+  <div class="reveal">
+    <h2>Built like a <span class="chrome">studio</span>,<br>not like a prompt.</h2>
+    <p class="sub">The lab works as a small team of experts inside Claude Code: prop modeler, surface artist, technical artist and presentation artist. Every run is planned, built, measured, looked at and reviewed.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><div class="k">01 · Geometry</div><h3>Modeled, not generated</h3><p>Every asset is built by Blender Python scripts. No 3D AI generator: clean, editable topology you fully own.</p></div>
+    <div class="card reveal"><div class="k">02 · Scale</div><h3>Real-world, in meters</h3><p>Real standards and real mechanisms. The vault door's kinematics caught a 6.9 mm collision before a single face was modeled.</p></div>
+    <div class="card reveal"><div class="k">03 · Surface</div><h3>Textures computed in UV</h3><p>4K PBR maps computed pixel by pixel from the geometry: wear on edges, grime in cavities, drips that follow gravity.</p></div>
+    <div class="card reveal"><div class="k">04 · Gates</div><h3>Measured, never "looks good"</h3><p>Dimensions, triangle budgets, UV density, mesh assay, luma, re-import. Thresholds are never loosened to pass.</p></div>
+    <div class="card reveal"><div class="k">05 · Review</div><h3>Fresh eyes</h3><p>A sub-agent that only sees the images hunts for the five most visible defects before anything is delivered.</p></div>
+    <div class="card reveal"><div class="k">06 · Release</div><h3>Clean and verified</h3><p>FBX per LOD, GLB per finish, maps and a results sheet. Every file is re-imported and scanned for personal paths.</p></div>
+  </div>
+</section>
+
+<section id="protocol">
+  <div class="reveal">
+    <h2>The protocol</h2>
+    <p class="sub">Eight steps. Numeric gates at each one. Your checkpoint before the lab moves on.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="n">00</div><h4>Intake</h4><p>Three short rounds of questions, each with a recommended answer.</p><div class="g">every line answered or assumed</div></div>
+    <div class="step reveal"><div class="n">01</div><h4>Blueprint</h4><p>Sourced dimensions, numbered parts, triangle budget per LOD, finish plan.</p><div class="g">budget stated</div></div>
+    <div class="step reveal"><div class="n">02</div><h4>Prototype</h4><p>Blockout at real scale. Mechanisms computed before modeling.</p><div class="g">±1 % · no interference</div></div>
+    <div class="step reveal"><div class="n">03</div><h4>Specimen</h4><p>Final mesh, UVs, LODs, exploded view and wireframe.</p><div class="g">assay clean · ≥ 600 px/m</div></div>
+    <div class="step reveal"><div class="n">04</div><h4>Surface</h4><p>PBR maps computed in UV space, one parameter set per finish.</p><div class="g">maps-only = working render</div></div>
+    <div class="step reveal"><div class="n">05</div><h4>Assay</h4><p>QA reports and the fresh peer review.</p><div class="g">blockers fixed or written</div></div>
+    <div class="step reveal"><div class="n">06</div><h4>Release</h4><p>.blend, FBX per LOD, GLB per finish, maps, stats and results sheet.</p><div class="g">re-import identical</div></div>
+    <div class="step reveal"><div class="n">07</div><h4>Observations</h4><p>Presentation renders in the Chrome chamber and rotation scans.</p><div class="g">art assay passed</div></div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="reveal">
+    <h2>Case files</h2>
+    <p class="sub">Two complete recipes ship with the lab. Run them and the full assets are rebuilt from scratch on your machine, number for number.</p>
+  </div>
+  <div class="cases">
+    <article class="case reveal">
+      <div class="media"><img src="media/drum_finishes.jpg" alt="Fuel drum, three finishes"><img class="alt" src="media/drum_hero.jpg" alt="Fuel drum, hero shot"></div>
+      <div class="body">
+        <div class="id">EXP-DRUM</div>
+        <h3>216 L steel fuel drum</h3>
+        <div class="nums">
+          <div class="num"><b>69 020</b><span>tri · LOD0</span></div>
+          <div class="num"><b>3</b><span>finishes</span></div>
+          <div class="num"><b>4096</b><span>px · 8 maps</span></div>
+        </div>
+        <p>Three LODs sharing one UV set, unscrewable caps, red, olive and rusted finishes from one parameter dictionary each. Release: 7 of 7 files identical after re-import.</p>
+        <div class="hint">HOVER FOR THE HERO SHOT</div>
+      </div>
+    </article>
+    <article class="case reveal">
+      <div class="media"><img src="media/vault_open.jpg" alt="Bank vault, open door"><img class="alt" src="media/vault_mechanism.jpg" alt="Vault door mechanism"></div>
+      <div class="body">
+        <div class="id">EXP-VAULT</div>
+        <h3>1930s bank vault</h3>
+        <div class="nums">
+          <div class="num"><b>1 309</b><span>objects</span></div>
+          <div class="num"><b>24</b><span>bolts · rods</span></div>
+          <div class="num"><b>600</b><span>lockers</span></div>
+        </div>
+        <p>A working door mechanism with a gear train and constant-length rods, a 37-part kit and a 300-frame opening. Release: 41 of 41 files identical after re-import.</p>
+        <div class="hint">HOVER FOR THE MECHANISM</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="instruments">
+  <div class="reveal">
+    <h2>Instruments</h2>
+    <p class="sub">Ten tools the lab runs for you, so every claim in a report comes with a number.</p>
+  </div>
+  <div class="inst reveal">
+    <div><code>new_experiment</code><span>opens a bench with protocol, notebook and folders</span></div>
+    <div><code>mesh_assay</code><span>manifold, n-gons, zero-area faces, seams, UVs, budget</span></div>
+    <div><code>light_chamber</code><span>day, dusk, night and chrome presets with measured luma</span></div>
+    <div><code>dissection</code><span>numbered exploded view, triangles per part</span></div>
+    <div><code>control_vs_variant</code><span>A/B boards, GIF and MP4 with numeric captions</span></div>
+    <div><code>release_check</code><span>re-import comparison and personal-trace scan</span></div>
+    <div><code>chrome_chamber</code><span>the presentation scene, hero shots, rotation scans</span></div>
+    <div><code>art_assay</code><span>measures every render against the art direction</span></div>
+    <div><code>calibration</code><span>checks the toolchain: CALIBRATION OK</span></div>
+    <div><code>install_assistant</code><span>reminder, review and safety-lock hooks</span></div>
+  </div>
+</section>
+
+<section id="chrome">
+  <div class="reveal">
+    <h2><span class="chrome">Kinetic Chrome</span></h2>
+    <p class="sub">One look for every presentation render, checked by the art assay: the lab at night, a polished prototype leaving the test chamber.</p>
+  </div>
+  <div class="palette reveal">
+    <div class="sw" style="background:#030305"><b>LAB BLACK</b><span>#030305</span></div>
+    <div class="sw" style="background:#12131A"><b>GRAPHITE</b><span>#12131A</span></div>
+    <div class="sw" style="background:#2A2D3A"><b>STEEL</b><span>#2A2D3A</span></div>
+    <div class="sw" style="background:#8A90A6;color:#030305"><b>MIST</b><span>#8A90A6</span></div>
+    <div class="sw" style="background:#E6ECFF;color:#030305"><b>PLASMA WHITE</b><span>#E6ECFF</span></div>
+    <div class="sw" style="background:#9C8CFF;color:#030305"><b>ION VIOLET</b><span>#9C8CFF</span></div>
+    <div class="sw" style="background:#9AF0DC;color:#030305"><b>FLUX MINT</b><span>#9AF0DC</span></div>
+    <div class="sw" style="background:#FF6A3D;color:#030305"><b>SIGNAL</b><span>#FF6A3D</span></div>
+  </div>
+  <div class="sig reveal">
+    <div><b>Mirror floor</b><p>Black, polished, reflection fading at 40 % of the height.</p></div>
+    <div><b>Twin rims</b><p>Ion Violet on the left, Flux Mint on the right.</p></div>
+    <div><b>The Slit</b><p>A thin band of white light sweeping across the metal.</p></div>
+    <div><b>Specimen tag</b><p>The real numbers, burned into every image.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="req">
+    <div class="reveal">
+      <h2>Start in<br>three lines</h2>
+      <ul class="list">
+        <li>Claude Code <span>the agent</span></li>
+        <li>Blender 5.2 <span>headless builds</span></li>
+        <li>uv · ffmpeg <span>dependencies, video</span></li>
+        <li>Windows · macOS <span>GPU recommended</span></li>
+      </ul>
+    </div>
+    <pre class="reveal"><span class="c"># install the lab</span>
+bash install/install-mac.sh
+<span class="c"># or, on Windows</span>
+install\install-windows.ps1
+
+<span class="c"># check the toolchain</span>
+python calibration.py
+<span class="ok">CALIBRATION OK</span>
+
+<span class="c"># then, in Claude Code</span>
+&gt; Model a 1950s cast-iron fire hydrant,
+  game-ready, two finishes.</pre>
+  </div>
+</section>
+
+<div class="slitline"></div>
+
+<section class="final">
+  <div class="eyebrow">LBZ-LABS · Version 1.0.0</div>
+  <h2 class="chrome">Coming soon</h2>
+  <p class="sub" style="margin:0 auto 10px">The lab opens soon. Every asset you create with it is yours.</p>
+</section>
+
+<footer>
+  <span>LABYZ 3D LABS · 1.0.0</span>
+  <span>BLENDER IS A TRADEMARK OF THE BLENDER FOUNDATION · CLAUDE CODE IS A PRODUCT OF ANTHROPIC</span>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+</script>
+</body>
+</html>
