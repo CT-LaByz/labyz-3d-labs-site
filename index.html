@@ -109,6 +109,16 @@ h2{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(40px,5.5vw,72p
 .step p{color:var(--mist);font-size:15px}
 .step .g{margin-top:12px;font-family:"Barlow Condensed";letter-spacing:.08em;font-size:13px;color:var(--white);opacity:.85}
 .step .g::before{content:"GATE  ";color:var(--mist)}
+#buy{max-width:720px;margin:10px 0 40px;background:var(--graphite);border:1px solid var(--steel);border-radius:14px;padding:26px}
+#buy label{display:block;font-family:"Barlow Condensed";font-weight:700;letter-spacing:.06em;font-size:20px;margin-bottom:10px}
+#buy label span{display:block;font-weight:600;letter-spacing:.02em;font-size:15px;color:var(--mist);margin-top:2px}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap}
+#gh{flex:1;min-width:220px;min-height:52px;background:var(--black);border:1px solid var(--steel);border-radius:10px;color:var(--white);font:600 18px "Barlow",system-ui,sans-serif;padding:0 16px}
+#gh:focus{outline:2px solid var(--violet);outline-offset:1px}
+#gh.bad{border-color:var(--signal)}
+#buybtn{min-height:52px;cursor:pointer}
+#buy .note{color:var(--mist);font-size:14px;margin-top:12px}
+#buy .note a{color:var(--mint)}
 #access .step .g::before{content:"";}
 
 /* case files */
@@ -178,7 +188,7 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
     <li><a href="#cases">Case files</a></li>
     <li><a href="#instruments">Instruments</a></li>
     <li><a href="#chrome">Art direction</a></li>
-    <li><a href="#access">Access</a></li>
+    <li><a href="#access">Buy</a></li>
   </ul>
 </nav>
 
@@ -188,7 +198,7 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
     <h1 class="chrome">LABYZ<small>3D LABS</small></h1>
     <p class="lead"><strong>Game-ready 3D props, built by your AI agent.</strong> Describe an object: the lab models it in Blender at real-world scale, textures it in 4K, measures every step and hands you verified FBX and GLB files. No modeling skills needed. <em>Modeled, not generated.</em></p>
     <div class="cta">
-      <a class="btn primary" href="#access">Request access</a>
+      <a class="btn primary" href="#access">Get the lab · €11</a>
       <a class="btn" href="#cases">See the case files</a>
       <a class="btn" href="#protocol">How it works</a>
     </div>
@@ -351,16 +361,24 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
 
 <section id="access">
   <div class="reveal">
-    <h2>How access works</h2>
-    <p class="sub">Simple and personal. <b>€11, one payment</b>, updates included. The lab opens to a first group of buyers from the waitlist.</p>
+    <h2>Get the lab</h2>
+    <p class="sub"><b>€11, one payment</b>, updates included. Pay, and your private copy arrives as a GitHub invitation within minutes.</p>
+  </div>
+  <div class="buy reveal" id="buy" data-checkout="">
+    <label for="gh">Your GitHub username <span>the lab is delivered as a private repository in your name</span></label>
+    <div class="buyrow">
+      <input id="gh" name="gh" autocomplete="username" spellcheck="false" placeholder="your-github-login" maxlength="39" pattern="[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?">
+      <button class="btn primary" id="buybtn" type="button">Buy · €11</button>
+    </div>
+    <p class="note" id="buynote">Secure checkout by Lemon Squeezy: card, PayPal, Apple Pay. VAT and invoice handled for you. No GitHub account yet? <a href="https://github.com/signup" target="_blank" rel="noopener">Create one free</a>.</p>
+    <p class="note soon" id="buysoon" hidden>Checkout opens soon. <a href="https://github.com/CT-LaByz/labyz-3d-labs-site/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Join the waitlist</a> to hear first.</p>
   </div>
   <div class="steps">
-    <div class="step reveal"><div class="n">01</div><h4>Request access</h4><p>A short form on GitHub: what you model, which agent you use.</p><div class="g">2 minutes</div></div>
-    <div class="step reveal"><div class="n">02</div><h4>Pay €11</h4><p>You receive a payment link when the lab opens to your group.</p><div class="g">one payment</div></div>
-    <div class="step reveal"><div class="n">03</div><h4>Accept the invite</h4><p>Your private repository arrives as a GitHub invitation.</p><div class="g">your copy, your name</div></div>
-    <div class="step reveal"><div class="n">04</div><h4>Calibrate and build</h4><p>Run the installer, see CALIBRATION OK, describe your first object.</p><div class="g">first prop today</div></div>
+    <div class="step reveal"><div class="n">01</div><h4>Pay €11</h4><p>Enter your GitHub username, then pay on the secure checkout.</p><div class="g">2 minutes</div></div>
+    <div class="step reveal"><div class="n">02</div><h4>Accept the invite</h4><p>GitHub e-mails you an invitation to your private copy.</p><div class="g">within minutes</div></div>
+    <div class="step reveal"><div class="n">03</div><h4>Install</h4><p>Run the installer for Windows or macOS and see CALIBRATION OK.</p><div class="g">your copy, your name</div></div>
+    <div class="step reveal"><div class="n">04</div><h4>Build</h4><p>Describe your first object to your agent.</p><div class="g">first prop today</div></div>
   </div>
-  <div class="cta reveal" style="margin-top:34px"><a class="btn primary" href="https://github.com/CT-LaByz/labyz-3d-labs-site/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Request access</a></div>
 </section>
 
 <section id="faq">
@@ -405,9 +423,9 @@ python calibration.py
 
 <section class="final">
   <div class="eyebrow">LBZ-LABS · Version 1.2.0</div>
-  <h2 class="chrome">Join the waitlist</h2>
-  <p class="sub" style="margin:0 auto 26px">€11, one payment. The lab opens to a first group of buyers soon. Access is delivered as a private GitHub repository, so all you need is a GitHub account. Every asset you create with it is yours.</p>
-  <a class="btn primary" href="https://github.com/CT-LaByz/labyz-3d-labs-site/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Request access</a>
+  <h2 class="chrome">Get the lab</h2>
+  <p class="sub" style="margin:0 auto 26px">€11, one payment. Your private copy arrives as a GitHub invitation within minutes, so all you need is a GitHub account. Every asset you create with it is yours.</p>
+  <a class="btn primary" href="#access">Get the lab · €11</a>
 </section>
 
 <footer>
@@ -418,6 +436,20 @@ python calibration.py
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+</script>
+<script>
+(function(){
+  var box=document.getElementById('buy'); if(!box) return;
+  var url=box.getAttribute('data-checkout'), input=document.getElementById('gh'), btn=document.getElementById('buybtn');
+  var ok=/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+  if(!url){ document.getElementById('buysoon').hidden=false; document.getElementById('buynote').hidden=true;
+    btn.textContent='Join the waitlist'; btn.onclick=function(){ window.open(document.querySelector('#buysoon a').href,'_blank','noopener'); }; return; }
+  function go(){ var v=input.value.trim().replace(/^@/,'');
+    if(!ok.test(v)){ input.classList.add('bad'); input.focus(); return; }
+    input.classList.remove('bad');
+    window.location.href=url+(url.indexOf('?')<0?'?':'&')+'checkout%5Bcustom%5D%5Bgithub%5D='+encodeURIComponent(v); }
+  btn.onclick=go; input.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
+})();
 </script>
 </body>
 </html>
