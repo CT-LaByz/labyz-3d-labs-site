@@ -370,7 +370,7 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
       <input id="gh" name="gh" autocomplete="username" spellcheck="false" placeholder="your-github-login" maxlength="39" pattern="[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?">
       <button class="btn primary" id="buybtn" type="button">Buy · €29</button>
     </div>
-    <p class="note" id="buynote">Secure checkout by Lemon Squeezy: card, PayPal, Apple Pay. VAT and invoice handled for you. No GitHub account yet? <a href="https://github.com/signup" target="_blank" rel="noopener">Create one free</a>.</p>
+    <p class="note" id="buynote">Secure checkout by Stripe: card, Apple Pay, Google Pay, Link. VAT included, receipt sent by e-mail. No GitHub account yet? <a href="https://github.com/signup" target="_blank" rel="noopener">Create one free</a>.</p>
     <p class="note soon" id="buysoon" hidden>Checkout opens soon. <a href="https://github.com/CT-LaByz/labyz-3d-labs-site/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Join the waitlist</a> to hear first.</p>
   </div>
   <div class="steps">
@@ -447,7 +447,7 @@ document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(
   function go(){ var v=input.value.trim().replace(/^@/,'');
     if(!ok.test(v)){ input.classList.add('bad'); input.focus(); return; }
     input.classList.remove('bad');
-    window.location.href=url+(url.indexOf('?')<0?'?':'&')+'checkout%5Bcustom%5D%5Bgithub%5D='+encodeURIComponent(v); }
+    window.location.href=url+(url.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(v); }
   btn.onclick=go; input.addEventListener('keydown',function(e){ if(e.key==='Enter') go(); });
 })();
 </script>
