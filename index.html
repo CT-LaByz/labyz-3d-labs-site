@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LaByz 3D Labs · Premium 3D modeling lab for Claude Code</title>
-<meta name="description" content="A premium 3D modeling lab for Claude Code: Blender scripts, real-world scale, PBR textures computed in UV space, measured quality gates, verified FBX and GLB releases.">
-<meta property="og:title" content="LaByz 3D Labs">
-<meta property="og:description" content="Premium 3D modeling lab for Claude Code. Modeled, not generated.">
-<meta property="og:image" content="media/banner.jpg">
+<title>LaByz 3D Labs · Blender 3D modeling skill for Claude Code · game-ready props</title>
+<meta name="description" content="Game-ready 3D props built by your AI agent in Blender: real-world scale, clean topology, 4K PBR textures, LODs and verified FBX/GLB files. A premium skill for Claude Code.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://ct-labyz.github.io/labyz-3d-labs-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LaByz 3D Labs">
+<meta property="og:url" content="https://ct-labyz.github.io/labyz-3d-labs-site/">
+<meta property="og:title" content="LaByz 3D Labs · game-ready 3D props, built by your AI agent">
+<meta property="og:description" content="Blender skill for Claude Code: real-world scale, clean topology, 4K PBR textures, verified FBX/GLB. Modeled, not generated.">
+<meta property="og:image" content="https://ct-labyz.github.io/labyz-3d-labs-site/media/banner.jpg">
+<meta property="og:image:alt" content="LaByz 3D Labs banner: chrome lettering over a black lab floor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LaByz 3D Labs · game-ready 3D props, built by your AI agent">
+<meta name="twitter:description" content="Blender skill for Claude Code: real-world scale, 4K PBR, verified FBX/GLB.">
+<meta name="twitter:image" content="https://ct-labyz.github.io/labyz-3d-labs-site/media/banner.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LaByz 3D Labs", "applicationCategory": "DesignApplication", "operatingSystem": "Windows, macOS", "description": "A premium 3D modeling skill for Claude Code and other coding agents: game-ready props built in Blender from Python scripts at real-world scale, 4K PBR textures, measured quality gates and verified FBX/GLB releases.", "softwareVersion": "1.1.0", "url": "https://ct-labyz.github.io/labyz-3d-labs-site/", "image": "https://ct-labyz.github.io/labyz-3d-labs-site/media/banner.jpg", "softwareRequirements": "Blender 5.2, Claude Code or another coding agent, uv", "author": {"@type": "Organization", "name": "LaByz", "url": "https://ct-labyz.github.io/labyz-3d-labs-site/"}}</script>
 <meta name="theme-color" content="#030305">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030305'/%3E%3Cpath d='M9 7v18h14' stroke='%239C8CFF' stroke-width='3' fill='none'/%3E%3Cpath d='M15 13h8' stroke='%239AF0DC' stroke-width='3'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-display:swap}
-@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/BarlowCondensed-SemiBold.ttf) format("truetype");font-display:swap}
-@font-face{font-family:"Barlow";font-weight:600;src:url(fonts/Barlow-SemiBold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:700;src:url(fonts/BarlowCondensed-Bold.woff2) format("woff2"),url(fonts/BarlowCondensed-Bold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/BarlowCondensed-SemiBold.woff2) format("woff2"),url(fonts/BarlowCondensed-SemiBold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Barlow";font-weight:600;src:url(fonts/Barlow-SemiBold.woff2) format("woff2"),url(fonts/Barlow-SemiBold.ttf) format("truetype");font-display:swap}
 :root{
   --black:#030305;--graphite:#12131A;--steel:#2A2D3A;--mist:#8A90A6;--white:#E6ECFF;
   --violet:#9C8CFF;--mint:#9AF0DC;--signal:#FF6A3D;
@@ -95,6 +107,7 @@ h2{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(40px,5.5vw,72p
 .step p{color:var(--mist);font-size:15px}
 .step .g{margin-top:12px;font-family:"Barlow Condensed";letter-spacing:.08em;font-size:13px;color:var(--white);opacity:.85}
 .step .g::before{content:"GATE  ";color:var(--mist)}
+#access .step .g::before{content:"";}
 
 /* case files */
 .cases{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -163,6 +176,7 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
     <li><a href="#cases">Case files</a></li>
     <li><a href="#instruments">Instruments</a></li>
     <li><a href="#chrome">Art direction</a></li>
+    <li><a href="#access">Access</a></li>
   </ul>
 </nav>
 
@@ -170,9 +184,10 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
   <div>
     <div class="eyebrow">Premium 3D modeling lab · for Claude Code</div>
     <h1 class="chrome">LABYZ<small>3D LABS</small></h1>
-    <p class="lead">Describe an object. The lab builds it in Blender from Python scripts, at real-world scale, with 4K textures computed in UV space, every step measured, every release verified. <em>Modeled, not generated.</em></p>
+    <p class="lead"><strong>Game-ready 3D props, built by your AI agent.</strong> Describe an object: the lab models it in Blender at real-world scale, textures it in 4K, measures every step and hands you verified FBX and GLB files. No modeling skills needed. <em>Modeled, not generated.</em></p>
     <div class="cta">
-      <a class="btn primary" href="#cases">See the case files</a>
+      <a class="btn primary" href="#access">Request access</a>
+      <a class="btn" href="#cases">See the case files</a>
       <a class="btn" href="#protocol">How it works</a>
     </div>
     <div class="tag"><i></i><i></i>LBZ-LABS · <b>EXP-DRUM</b> · <b>69 020</b> TRI · <b>0.88</b> M</div>
@@ -303,6 +318,60 @@ footer{padding:40px var(--pad);border-top:1px solid var(--steel);display:flex;ju
   </div>
 </section>
 
+
+<section id="for">
+  <div class="reveal">
+    <h2>Who it is for</h2>
+    <p class="sub">People who need real, clean 3D assets and already work with an AI coding agent.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><div class="k">Indie games</div><h3>Props for your game</h3><p>Barrels, crates, doors, weapons, machines: LODs, real scale and an origin on the floor, ready for your engine.</p></div>
+    <div class="card reveal"><div class="k">Asset sellers</div><h3>Packs you can sell</h3><p>Three finishes per object, 4K maps, a results sheet with the numbers buyers ask for. Every asset you make is yours.</p></div>
+    <div class="card reveal"><div class="k">Sets and film</div><h3>Scenes that hold up close</h3><p>Working mechanisms, wear that follows the geometry, presentation renders and rotation scans for your portfolio.</p></div>
+  </div>
+</section>
+
+<section id="get">
+  <div class="reveal">
+    <h2>What you receive</h2>
+    <p class="sub">A private GitHub repository in your name, with everything below. Updates arrive in the same repository.</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><div class="k">The lab</div><h3>Skill + manual</h3><p>The eight-step protocol, ten manual pages, the incident log of every known pitfall and the art direction.</p></div>
+    <div class="card reveal"><div class="k">17 instruments</div><h3>Tools that measure</h3><p>Mesh assay, motion assay, orientation assay, light chamber, dissection, release check, LOD textures and more.</p></div>
+    <div class="card reveal"><div class="k">2 case files</div><h3>Complete recipes</h3><p>The steel drum and the bank vault, rebuilt from scratch on your machine, number for number.</p></div>
+    <div class="card reveal"><div class="k">Setup</div><h3>Install in minutes</h3><p>One install script for Windows or macOS and a calibration that ends with CALIBRATION OK.</p></div>
+    <div class="card reveal"><div class="k">Quality</div><h3>Tested</h3><p>Automated tests ship with the lab, so you can check your copy works before your first object.</p></div>
+    <div class="card reveal"><div class="k">Licence</div><h3>Commercial use</h3><p>Use the assets you create in your games, films and products. The lab itself is licensed to you personally.</p></div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="reveal">
+    <h2>How access works</h2>
+    <p class="sub">Simple and personal. The lab opens to a first group of buyers; the waitlist hears about the price first.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="n">01</div><h4>Request access</h4><p>A short form on GitHub: what you model, which agent you use.</p><div class="g">2 minutes</div></div>
+    <div class="step reveal"><div class="n">02</div><h4>Get the offer</h4><p>Price and payment link when the lab opens to your group.</p><div class="g">waitlist first</div></div>
+    <div class="step reveal"><div class="n">03</div><h4>Accept the invite</h4><p>Your private repository arrives as a GitHub invitation.</p><div class="g">your copy, your name</div></div>
+    <div class="step reveal"><div class="n">04</div><h4>Calibrate and build</h4><p>Run the installer, see CALIBRATION OK, describe your first object.</p><div class="g">first prop today</div></div>
+  </div>
+  <div class="cta reveal" style="margin-top:34px"><a class="btn primary" href="https://github.com/CT-LaByz/labyz-3d-labs-site/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Request access</a></div>
+</section>
+
+<section id="faq">
+  <div class="reveal"><h2>Questions</h2></div>
+  <div class="grid">
+    <div class="card reveal"><h3>Do I need to know Blender?</h3><p>No. Blender must be installed; the agent writes and runs the scripts. Knowing Blender helps you tweak the results.</p></div>
+    <div class="card reveal"><h3>Which agents work?</h3><p>Built and tested with Claude Code. The instruments are plain Python, and an AGENTS.md file guides Codex, Gemini CLI or Cursor.</p></div>
+    <div class="card reveal"><h3>Is it a 3D AI generator?</h3><p>No. Every mesh is modeled by Blender scripts: clean topology, real dimensions, nothing generated by a 3D model.</p></div>
+    <div class="card reveal"><h3>What machine do I need?</h3><p>Windows 10/11 or macOS with Blender 5.2. A GPU is recommended for the renders; everything else runs on the CPU.</p></div>
+    <div class="card reveal"><h3>Do I own what I make?</h3><p>Yes. Assets you create are yours to use and sell. The case file assets can go in your products, not be resold alone.</p></div>
+    <div class="card reveal"><h3>Updates?</h3><p>New versions are pushed to your private repository. The changelog lists every change.</p></div>
+  </div>
+</section>
+
 <section id="start">
   <div class="req">
     <div class="reveal">
@@ -333,8 +402,9 @@ python calibration.py
 
 <section class="final">
   <div class="eyebrow">LBZ-LABS · Version 1.1.0</div>
-  <h2 class="chrome">Coming soon</h2>
-  <p class="sub" style="margin:0 auto 10px">The lab opens soon. Every asset you create with it is yours.</p>
+  <h2 class="chrome">Join the waitlist</h2>
+  <p class="sub" style="margin:0 auto 26px">The lab opens to a first group of buyers soon. Access is delivered as a private GitHub repository, so all you need is a GitHub account. Every asset you create with it is yours.</p>
+  <a class="btn primary" href="https://github.com/CT-LaByz/labyz-3d-labs-site/issues/new?template=waitlist.yml" target="_blank" rel="noopener">Request access</a>
 </section>
 
 <footer>

@@ -1,0 +1,38 @@
+name: Join the waitlist
+description: Ask for access to LaByz 3D Labs when it opens.
+title: "Waitlist: "
+labels: ["waitlist"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Access is delivered as a private GitHub repository, invited to the account that opens this request.
+        This request is public: do not write an e-mail address, a phone number or any private detail here.
+  - type: dropdown
+    id: use
+    attributes:
+      label: What will you model first?
+      options:
+        - Props for a game
+        - Assets to sell on a marketplace
+        - Sets or environments
+        - Product or film shots
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which coding agent do you use?
+      options:
+        - Claude Code
+        - Codex
+        - Gemini CLI
+        - Cursor
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: object
+    attributes:
+      label: One object you would like the lab to build (optional)

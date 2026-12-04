@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ct-labyz.github.io/labyz-3d-labs-site/sitemap.xml
